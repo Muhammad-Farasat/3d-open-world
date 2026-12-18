@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>REALITY.exe</title>
+    <meta name="theme-color" content="#101518" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff5924' d='M0 27 12 5h8L8 27zm13 0L25 5h7L20 27z'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="menu">
+      <div id="tools">
+        <button class="icon" id="sound" aria-label="Enable audio" title="Enable audio">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3z" />
+            <path class="off" d="m16 10 5 5m0-5-5 5" />
+            <path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12" />
+          </svg>
+        </button>
+        <button class="icon" id="gear" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M10 2h4l.6 2.5 2 .9 2.3-1.1 2.1 3.6-1.9 1.8v4.5L21 16l-2.1 3.6-2.3-1.1-2 .9L14 22h-4l-.6-2.6-2-.9-2.3 1.1L3 16l1.9-1.8V9.7L3 7.9l2.1-3.6 2.3 1.1 2-.9z"
+            />
+            <circle cx="12" cy="12" r="3.5" />
+          </svg>
+        </button>
+      </div>
+      <main>
+        <div class="label"><i></i>Reality manipulation sandbox</div>
+        <h1>REALITY<span>.exe</span></h1>
+        <nav>
+          <button id="play" class="hot" disabled>
+            <b>Loading city</b><svg viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" /></svg>
+          </button>
+          <button id="demo" disabled>
+            <svg viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" /></svg>Showcase Mode
+          </button>
+        </nav>
+      </main>
+    </div>
+    <div id="hud" hidden>
+      <div id="aim"></div>
+      <div id="ability">
+        <div id="glyph"></div>
+        <div>
+          <small id="number"></small><strong id="name"></strong>
+          <div id="meter"><div></div></div>
+        </div>
+      </div>
+      <div id="hint"></div>
+      <div id="notice"></div>
+    </div>
+    <div id="fly" hidden></div>
+    <div id="panel" hidden>
+      <section>
+        <div class="label"><i></i>Reality.exe</div>
+        <h2>Settings</h2>
+        <label
+          >Graphics
+          <select id="quality">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+          </select></label
+        >
+        <label
+          >Resolution <output></output
+          ><input type="range" id="res" min="40" max="120" step="5" value="90"
+        /></label>
+        <label>Mouse sensitivity<input type="range" id="sens" min="1" max="10" value="4" /></label>
+        <label>Adaptive resolution<input type="checkbox" id="adaptive" checked /></label>
+        <label>Sound volume<input type="range" id="volume" min="0" max="100" value="65" /></label>
+        <details>
+          <summary>Controls</summary>
+          <p>
+            WASD move · Mouse look · Shift sprint · Space jump or ascend · C crouch or descend · F flight
+            · R reset · Esc pause
+          </p>
+          <p>1 Bend · 2 Gravity · 3 Time · 4 Fracture · 5 Portals · 6 Grab</p>
+          <p>
+            Select a power to see its mouse and keyboard controls. Aim at a surface or object using the
+            center dot.
+          </p>
+        </details>
+        <nav><button id="back" class="hot">Back</button><button id="exit">Main Menu</button></nav>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
